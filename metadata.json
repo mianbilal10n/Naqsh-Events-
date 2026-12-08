@@ -1,0 +1,8 @@
+{
+  "name": "Naqsh Events by Ahmad",
+  "description": "Luxury Pakistani wedding, event planning, celebration and decoration brand crafting unforgettable experiences in timeless champagne gold elegance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

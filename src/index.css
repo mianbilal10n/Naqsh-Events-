@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --naqsh-gold: #C9A45C;
+    --naqsh-ivory: #F8F1E5;
+    --naqsh-pearl: #FFFDF8;
+    --naqsh-antique: #A77B36;
+    --naqsh-espresso: #30251C;
+    --naqsh-beige: #E8DCC8;
+    --naqsh-muted-gold: #D9BD83;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8F1E5;
+    color: #30251C;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Jost', 'Noto Nastaliq Urdu', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  line-height: 2.15;
+}
+
+/* Subtle luxury silk surface weave */
+.silk-surface {
+  background-color: #F8F1E5;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(201, 164, 92, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(167, 123, 54, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(255, 253, 248, 0.55) 0%, rgba(232, 220, 200, 0.25) 100%);
+}
+
+/* Ornamental gold hairline */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent 0%, #C9A45C 25%, #D9BD83 50%, #C9A45C 75%, transparent 100%);
+}
+
+/* Arch mask for editorial photography */
+.arch-mask {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+/* Gold fill-wipe button micro-interaction */
+.btn-gold-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gold-wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #A77B36 0%, #C9A45C 60%, #D9BD83 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+html[dir="rtl"] .btn-gold-wipe::before {
+  transform-origin: right center;
+}
+
+.btn-gold-wipe:hover::before,
+.btn-gold-wipe:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Infinite horizontal marquee */
+@keyframes naqshMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-naqsh-marquee {
+  display: flex;
+  width: max-content;
+  animation: naqshMarquee 36s linear infinite;
+}
+
+.animate-naqsh-marquee:hover {
+  animation-play-state: paused;
+}
+
+html[dir="rtl"] .animate-naqsh-marquee {
+  animation-direction: reverse;
+}
+
+/* Outlined editorial typography */
+.text-gold-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(167, 123, 54, 0.55);
+}
+
+.text-gold-outline-light {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(217, 189, 131, 0.4);
+}
+
+/* WhatsApp soft pulse ring */
+@keyframes waSoftPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: waSoftPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-naqsh-marquee,
+  .wa-pulse-ring {
+    animation: none !important;
+  }
+  .btn-gold-wipe::before {
+    transition: none;
+  }
+}
